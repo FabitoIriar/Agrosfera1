@@ -1,0 +1,51 @@
+modules = ["nodejs-24", "python-3.11", "postgresql-16"]
+
+[deployment]
+router = "application"
+deploymentTarget = "autoscale"
+
+[deployment.postBuild]
+args = ["pnpm", "store", "prune"]
+env = { "CI" = "true" }
+
+[workflows]
+runButton = "Project"
+
+[agent]
+stack = "PNPM_WORKSPACE"
+expertMode = true
+integrations = ["resend:1.0.0", "google-mail:1.0.0"]
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000
+
+[[ports]]
+localPort = 8080
+externalPort = 80
+
+[[ports]]
+localPort = 8081
+externalPort = 8081
+
+[[ports]]
+localPort = 8082
+externalPort = 3000
+
+[userenv]
+
+[userenv.shared]
+
+[userenv.development]
+APP_URL = "https://190e0a7e-bb33-467b-9640-9ac7e681182f-00-qwvo1jn2zo3d.worf.replit.dev"
+MERCADOPAGO_TEST_SELLER_ID = "3817520352"
+
+[userenv.production]
+APP_URL = "https://agrosfera.app"
+
+[nix]
+channel = "stable-25_05"
+packages = ["poppler_utils"]
+
+[objectStorage]
+defaultBucketID = "replit-objstore-d1a966b4-e6cf-4107-945b-cb99889e7401"
